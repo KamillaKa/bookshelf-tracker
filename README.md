@@ -1,41 +1,115 @@
 # Bookshelf Tracker
 
-A personal bookshelf and reading tracker built with Vite, TypeScript, HTML and CSS. Add books, update their reading status and rating, then search or filter your collection. Everything is saved in this browser with `localStorage`.
+A personal library and reading tracker designed to help users organize their book collections and monitor their reading progress. The application combines collection management, search and filtering functionality, and reading statistics in a responsive card-based interface.
+
+## Live Demo
+
+[Try Bookshelf Tracker](https://kamillaka.github.io/bookshelf-tracker/)
 
 ## Features
 
-- Add, edit and remove books from a card-based shelf
-- Reading status: want to read, reading, or finished
-- Optional 1–5 star ratings, which you can change from a card or the edit form
-- Search by title or author, filter by status, and sort by recently added, title, author or rating
-- Simple statistics: total books, counts per status, average rating, and books finished this year
-- Data stays in `localStorage`, and corrupt or invalid stored data is ignored safely
-- Empty states for a new shelf and for searches or filters with no matches
-- Works well on phones and larger screens, with labelled controls, visible focus states and status announcements
+- Add, edit, and remove books
+- Manage reading statuses: want to read, reading, and finished
+- Rate books using a five-star rating system
+- Search books by title or author
+- Filter books by reading status
+- Sort books by title, author, rating, or date added
+- View reading statistics and average ratings
+- Save book collections automatically using localStorage
+- Handle empty collections and search results
+- Responsive and keyboard-accessible interface
 
-## Run locally
+## Technologies
 
-You need Node.js 20 or later.
+- HTML5
+- CSS3
+- TypeScript
+- Vite
+- Web Storage API (localStorage)
+- Vitest
+- GitHub Actions
+- GitHub Pages
+
+## Technical Implementation
+
+The application uses TypeScript to manage book data, application state, search and filtering operations, and dynamic interface updates.
+
+Book management follows CRUD principles, allowing users to create, read, update, and delete entries in their personal collection.
+
+The application runs entirely in the browser and does not require user accounts, a backend, or an external database.
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js 22.12 or newer within a supported release
+- npm
+
+### Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/kamillaka/bookshelf-tracker.git
+cd bookshelf-tracker
+```
+
+Install dependencies:
 
 ```bash
 npm install
+```
+
+Start the development server:
+
+```bash
 npm run dev
 ```
 
-Then open the local URL printed by Vite, usually `http://localhost:5173/bookshelf-tracker/`.
+Open the local URL displayed in the terminal.
 
-Other useful commands:
+### Production Build
 
 ```bash
-npm test        # unit tests for storage, validation, filtering and statistics
-npm run build   # production build
-npm run preview # preview the production build
+npm run build
 ```
 
-The preview server also uses the `/bookshelf-tracker/` path, so open `http://localhost:4173/bookshelf-tracker/`.
+Preview the production build:
 
-## GitHub Pages
+```bash
+npm run preview
+```
 
-The Vite `base` path is set to `/bookshelf-tracker/` so the built site can be served from `https://<user>.github.io/bookshelf-tracker/`. The intended GitHub Pages workflow uses the official `configure-pages`, `upload-pages-artifact` and `deploy-pages` actions to build and publish the `dist` folder on each update to `main`.
+## Testing
 
-This repository is private. GitHub Pages for private repositories requires a paid GitHub plan, and Pages still needs to be enabled on the repository. Adding or updating `.github/workflows/deploy.yml` also requires a GitHub token with the `workflow` scope, which the current `uGym` login does not have, so that file is not on `main` yet. The workflow file is in the first commit and in the working tree, ready to restore once that scope is available.
+The project uses Vitest for unit testing. Tests cover core application logic, including data validation, storage handling, filtering, and reading statistics.
+
+Run the tests:
+
+```bash
+npm test
+```
+
+Run tests in watch mode:
+
+```bash
+npm run test:watch
+```
+
+## Deployment
+
+The application is hosted on GitHub Pages. GitHub Actions automatically builds and deploys the application when changes are pushed to the main branch.
+
+## Data Storage
+
+Book collections and reading information are saved locally in the user's browser. No personal data is sent to an external server.
+
+Clearing browser storage will remove the saved collection.
+
+## Future Improvements
+
+- Integration with a public book API
+- Book cover images
+- Personal reading goals
+- Reading history and additional statistics
+- Collection import and export
