@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Build
+dist/
+*.local
+
+# Logs and caches
+logs/
+*.log
+npm-debug.log*
+.npm
+.cache/
+
+# Editor and OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+Thumbs.db
+
+# Test output
+coverage/
+playwright-report/
+test-results/

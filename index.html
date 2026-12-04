@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A personal bookshelf and reading tracker that saves your collection in this browser."
+    />
+    <title>Bookshelf Tracker</title>
+    <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y="0.86em" font-size="90">📚</text></svg>' />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Personal library</p>
+          <h1>Bookshelf</h1>
+          <p class="lede">
+            Track what you want to read, what you are reading, and what you have finished. Your collection stays in this
+            browser.
+          </p>
+        </div>
+        <button type="button" class="button button-primary" id="add-book-button">Add book</button>
+      </header>
+
+      <section class="stats" aria-labelledby="stats-heading">
+        <h2 id="stats-heading" class="visually-hidden">Reading statistics</h2>
+        <ul class="stats-grid">
+          <li>
+            <p class="stat-label">Total books</p>
+            <p class="stat-value" id="stat-total">0</p>
+          </li>
+          <li>
+            <p class="stat-label">Want to read</p>
+            <p class="stat-value" id="stat-want-to-read">0</p>
+          </li>
+          <li>
+            <p class="stat-label">Reading</p>
+            <p class="stat-value" id="stat-reading">0</p>
+          </li>
+          <li>
+            <p class="stat-label">Finished</p>
+            <p class="stat-value" id="stat-finished">0</p>
+          </li>
+          <li>
+            <p class="stat-label">Average rating</p>
+            <p class="stat-value" id="stat-average">—</p>
+          </li>
+          <li>
+            <p class="stat-label" id="stat-finished-year-label">Finished this year</p>
+            <p class="stat-value" id="stat-finished-year">0</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="toolbar" aria-label="Find books">
+        <div class="field">
+          <label for="search-input">Search</label>
+          <input
+            type="search"
+            id="search-input"
+            name="search"
+            placeholder="Title or author"
+            autocomplete="off"
+            spellcheck="false"
+          />
+        </div>
+        <div class="field">
+          <label for="status-filter">Filter by status</label>
+          <select id="status-filter" name="status-filter">
+            <option value="all">All books</option>
+            <option value="want-to-read">Want to read</option>
+            <option value="reading">Reading</option>
+            <option value="finished">Finished</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="sort-select">Sort by</label>
+          <select id="sort-select" name="sort">
+            <option value="recent">Recently added</option>
+            <option value="title">Title</option>
+            <option value="author">Author</option>
+            <option value="rating">Rating</option>
+          </select>
+        </div>
+      </section>
+
+      <p class="storage-warning" id="storage-warning" hidden>
+        This browser could not save your bookshelf. You can keep using the page, but changes may be lost if you reload.
+      </p>
+
+      <section class="shelf" aria-labelledby="shelf-heading">
+        <div class="shelf-heading-row">
+          <h2 id="shelf-heading">Your books</h2>
+          <p class="visible-count" id="visible-count"></p>
+        </div>
+
+        <div id="empty-shelf" class="empty-state" hidden>
+          <h3>Your bookshelf is empty</h3>
+          <p>Add a book to start tracking what you want to read, what you are reading, and what you have finished.</p>
+        </div>
+
+        <div id="empty-results" class="empty-state" hidden>
+          <h3>No books match</h3>
+          <p>Try a different search or status filter, or clear them to see your full shelf.</p>
+        </div>
+
+        <ul id="book-list" class="book-grid"></ul>
+      </section>
+    </div>
+
+    <div id="announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+    <dialog class="dialog" id="book-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-description">
+      <form id="book-form" novalidate>
+        <h2 id="dialog-title">Add book</h2>
+        <p id="dialog-description">Title and author are required. Rating is optional.</p>
+
+        <input type="hidden" id="book-id" name="id" value="" />
+
+        <div class="field">
+          <label for="title-input">Title</label>
+          <input type="text" id="title-input" name="title" maxlength="200" required autocomplete="off" />
+          <p class="field-error" id="title-error" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <label for="author-input">Author</label>
+          <input type="text" id="author-input" name="author" maxlength="200" required autocomplete="off" />
+          <p class="field-error" id="author-error" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <label for="status-input">Status</label>
+          <select id="status-input" name="status" required>
+            <option value="want-to-read">Want to read</option>
+            <option value="reading">Reading</option>
+            <option value="finished">Finished</option>
+          </select>
+          <p class="field-error" id="status-error" role="alert"></p>
+        </div>
+
+        <fieldset class="rating-fieldset">
+          <legend>Rating</legend>
+          <div class="rating-options">
+            <label class="rating-choice">
+              <input type="radio" name="rating" value="" checked />
+              <span>Unrated</span>
+            </label>
+            <label class="rating-choice">
+              <input type="radio" name="rating" value="1" />
+              <span>1 star</span>
+            </label>
+            <label class="rating-choice">
+              <input type="radio" name="rating" value="2" />
+              <span>2 stars</span>
+            </label>
+            <label class="rating-choice">
+              <input type="radio" name="rating" value="3" />
+              <span>3 stars</span>
+            </label>
+            <label class="rating-choice">
+              <input type="radio" name="rating" value="4" />
+              <span>4 stars</span>
+            </label>
+            <label class="rating-choice">
+              <input type="radio" name="rating" value="5" />
+              <span>5 stars</span>
+            </label>
+          </div>
+          <p class="field-error" id="rating-error" role="alert"></p>
+        </fieldset>
+
+        <div class="dialog-actions">
+          <button type="button" class="button" id="cancel-button">Cancel</button>
+          <button type="submit" class="button button-primary" id="save-button">Save book</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="dialog" id="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-description">
+      <form id="confirm-form" method="dialog">
+        <h2 id="confirm-title">Remove book</h2>
+        <p id="confirm-description">This book will be removed from your bookshelf.</p>
+        <div class="dialog-actions">
+          <button type="submit" class="button" value="cancel">Cancel</button>
+          <button type="submit" class="button button-danger" value="confirm" id="confirm-remove-button">Remove book</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
